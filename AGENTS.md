@@ -15,3 +15,7 @@ Mantén compatible el estándar bilingüe y su distribución. Revisa la rama y l
 - Si el usuario autoriza agentes y hay trabajo independiente, asigna automáticamente el análisis y la revisión a sesiones distintas. Delimita archivos y criterios, espera sus resultados y resuelve discrepancias antes de integrar. Nunca atribuyas revisión independiente a una selección local de texto.
 - Distingue pruebas locales, CI remoto y verificaciones pendientes. Respeta las aprobaciones de R12 y R13. No publiques ni despliegues sin autorización.
 - Al cerrar registra solo decisiones, evidencia y bloqueos que ayuden a retomar el trabajo.
+
+## Casa y oficina
+«Continuemos»: verifica codex/fluidez-windows, ejecuta git fetch y git status -sb. Solo con rama limpia y seguimiento correcto usa git pull --ff-only. Relee docs/ESTADO.md y resume pendientes. Conserva cambios locales y avisa si hay divergencias.
+Al cerrar actualiza docs/ESTADO.md con rama, verificaciones, trabajo local y siguiente paso. Con autorización sube lo acordado y verifica el commit remoto.

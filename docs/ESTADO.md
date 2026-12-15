@@ -10,12 +10,12 @@
 - Eight tasks and phased coordination. Context measurements in docs/ECC.md.
 - ECC c4c6251 estudiado por separado. Selector local de contexto en aurora.py. Falta evaluar tokens reales y tiempos en tareas equivalentes.
 - ECC c4c6251 reviewed separately. Local context selector in aurora.py. Actual token use and timings on matched tasks remain unmeasured.
-- Cambios locales sin commit ni publicación. Los proyectos existentes conservan sus reglas y plantillas.
-- Local edits only, neither committed nor released. Existing projects keep their rules and templates.
+- GitHub: tarazonawin-stack/auroratk, rama codex/fluidez-windows, base 92923d9. Candidata sin publicar como versión. Pruebas locales en Windows: 216 correctas, 9 omitidas.
+- GitHub: tarazonawin-stack/auroratk, branch codex/fluidez-windows, baseline 92923d9. Unreleased candidate. Local Windows tests: 216 passed, 9 skipped.
 
 ## Siguiente paso / Next step
-- Revisar los cambios con `git status --short` y `git diff`, incluyendo el archivo nuevo `.gitattributes` por separado.
-- Review with `git status --short` and `git diff`, checking the new `.gitattributes` separately.
+- Verificar en Linux los casos omitidos en Windows y comprobar el CI antes de proponer la integración.
+- Verify the skipped Windows cases on Linux and check CI before proposing integration.
 
 ## Límites / Limits
 - Windows no reproduce todas las operaciones de archivos de Linux. Para verificar reversiones se necesita Git con `merge-tree --merge-base`.
