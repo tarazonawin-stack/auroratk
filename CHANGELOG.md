@@ -4,6 +4,25 @@ Formato basado en *Keep a Changelog*; versionado semántico. · *Based on Keep a
 
 ## [Sin publicar] · Unreleased
 
+## [5.0.0] · Candidata local sin publicar · Unpublished local candidate
+
+- R01 admite una solicitud completa como spec. R11 ajusta la documentación a los idiomas ofrecidos. R12 y R13 conservan sus aprobaciones. Véase docs/decisiones/DEC-002-autonomia.md.
+  *A complete request can serve as the R01 spec. R11 documentation follows supported languages. R12 and R13 approvals remain in place.*
+
+- Configuración local del contexto en aurora.toml, tarea de interfaz web y recuento opcional de tokens. Pruebas adaptadas a capacidades del sistema de archivos.
+  *Local context settings, web UI task, optional token counts and platform-aware filesystem tests.*
+
+- Selección local de roles por petición breve en español o inglés y selección de pruebas según cambios locales del kernel.
+  *Local role suggestions from short Spanish or English requests and test selection for local kernel changes.*
+
+- Codex recibe habilidades editables y verificaciones locales. Django valida etapa y umbral, y reserva mutación para la etapa 3.
+  *Editable Codex skills and local checks. Django validates stage and threshold and runs mutation only at stage 3.*
+
+- Windows: conservar LF para verificar las copias, usar el Python activo y aislar las variables de prueba.
+  *Windows: preserve LF for copy checks, reuse the active Python and isolate test environments.*
+- La plantilla reutiliza la spec aprobada y reconoce cambios triviales según R01. El traspaso separa trabajo autorizado y decisiones pendientes.
+  *The template reuses approved specs and recognizes trivial changes under R01. Handoffs distinguish approved work from pending decisions.*
+
 ## [4.0.1] · 2026-11-27
 
 Parche (DEC-001): un error demostrado con pruebas que fallan antes del arreglo. Nada cambia para un proyecto que adoptó el kernel. · *Patch: a bug shown by failing tests. Nothing changes for adopting projects.*

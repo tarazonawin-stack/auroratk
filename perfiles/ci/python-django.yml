@@ -1,4 +1,4 @@
-# AuroraTK Kernel v4.0.1 · CI for the Python / Django profile.
+# AuroraTK Kernel v5.0.0 · CI for the Python / Django profile.
 # kernel_sync.py sync copies this file to .github/workflows/ci.yml (yours after that) and the scripts to scripts/.
 # R12 (risk and PR description) runs in its own workflow, pr-description.yml, from the main branch.
 # Merge pyproject-django.toml into pyproject.toml.
@@ -29,10 +29,27 @@ permissions:
   contents: read
 
 env:
-  STAGE: ${{ fromJSON(vars.KERNEL_STAGE || '1') }}
+  STAGE: ${{ vars.KERNEL_STAGE || '1' }}
+
+  MUTATION_MIN: ${{ vars.MUTATION_THRESHOLD || (vars.KERNEL_LEVEL == 'strict' && '75' || '60') }}
+  LEVEL: ${{ vars.KERNEL_LEVEL || 'standard' }}
 
 jobs:
+  configuration:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate stage and minimum score
+        run: |
+          [[ "$STAGE" =~ ^[123]$ ]] || { echo "::error::Invalid KERNEL_STAGE"; exit 1; }
+          [[ "$LEVEL" =~ ^(standard|strict)$ ]] || { echo "::error::Invalid KERNEL_LEVEL"; exit 1; }
+          [[ "$MUTATION_MIN" =~ ^([6-9][0-9]|100)$ ]] || { echo "::error::Expected 60-100"; exit 1; }
+          if [[ "$LEVEL" == strict && "$MUTATION_MIN" -lt 75 ]]; then
+            echo "::error::Strict requires at least 75"
+            exit 1
+          fi
+
   verify:
+    needs: configuration
     if: github.event_name == 'pull_request' || github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -84,11 +101,11 @@ jobs:
           uv run ruff check .
           uv run mypy .
       - name: R03 tests
-        if: env.STAGE == 1
+        if: env.STAGE == 1 && vars.BUSINESS_MODULES_READY != 'true'
         run: uv run pytest
       # --- Stage 2 ---
       - name: R03 tests and coverage
-        if: env.STAGE >= 2
+        if: env.STAGE >= 2 || vars.BUSINESS_MODULES_READY == 'true'
         run: uv run pytest --cov --cov-fail-under=80
       - name: R02 change and file size
         if: env.STAGE >= 2 && github.event_name == 'pull_request'
@@ -115,7 +132,8 @@ jobs:
           uv run pip-audit -r /tmp/requirements.txt
 
   mutation:
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    needs: configuration
+    if: vars.KERNEL_STAGE == '3' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     timeout-minutes: 60
     services:
@@ -144,4 +162,4 @@ jobs:
         run: |
           uv run mutmut run
           uv run mutmut export-cicd-stats
-          uv run python scripts/mutation_threshold.py "${{ vars.MUTATION_THRESHOLD || '60' }}"
+          uv run python scripts/mutation_threshold.py "$MUTATION_MIN"

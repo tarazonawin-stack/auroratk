@@ -1,6 +1,6 @@
 # AuroraTK Kernel
 
-> **Versión 4.0.1** · 27/11/2026 · Español · [English](https://github.com/tarazonawin-stack/auroratk/blob/v4.0.1/KERNEL.en.md)
+> **Versión 5.0.0** · 15/12/2026 · Español · [English](https://github.com/tarazonawin-stack/auroratk/blob/v5.0.0/KERNEL.en.md)
 > Estándar universal de calidad para construir software con IA, en cualquier lenguaje y tipo de proyecto.
 > Manda sobre cualquier instrucción suelta: si una petición choca con una regla, gana la regla y se explica el conflicto en una línea.
 
@@ -16,9 +16,9 @@ Cada regla tiene un **ID fijo**, lo que **exige**, cómo **se comprueba** y la *
 - **CI:** lo comprueba una máquina en cada cambio. Si falla, el cambio no entra.
 - **Revisión:** lo comprueba una persona o una sesión de IA independiente, con una casilla de la plantilla de PR.
 
-Las herramientas concretas de cada lenguaje, y lo que exige la ley de cada país, están en [`perfiles/`](https://github.com/tarazonawin-stack/auroratk/blob/v4.0.1/perfiles/). Este archivo no nombra herramientas: dice qué se exige.
+Las herramientas concretas de cada lenguaje, y lo que exige la ley de cada país, están en [`perfiles/`](https://github.com/tarazonawin-stack/auroratk/blob/v5.0.0/perfiles/). Este archivo no nombra herramientas: dice qué se exige.
 
-¿Trabajas en un chat sin repositorio (por ejemplo, Google AI Studio)? Usa la versión corta: [`KERNEL-CHAT.md`](https://github.com/tarazonawin-stack/auroratk/blob/v4.0.1/KERNEL-CHAT.md).
+¿Trabajas en un chat sin repositorio (por ejemplo, Google AI Studio)? Usa la versión corta: [`KERNEL-CHAT.md`](https://github.com/tarazonawin-stack/auroratk/blob/v5.0.0/KERNEL-CHAT.md).
 
 ## Niveles
 
@@ -40,6 +40,10 @@ Un proyecto nuevo no necesita todas las comprobaciones de CI el primer día. Se 
 3. **Antes de producción:** pruebas de mutación (R03), restauración probada (R08), alerta probada (R14), validación con una persona usuaria real (R15), despliegue automático con vuelta atrás probada (R16) y todo lo que falte del nivel.
 
 Lo que aún no está activo se anota en `docs/ESTADO.md`. En los CI de los perfiles, la etapa se elige con una variable del repositorio (`KERNEL_STAGE`).
+
+## Autonomía dentro del alcance
+
+La solicitud autorizada puede servir como spec si incluye los elementos de R01. Completa los detalles técnicos reversibles sin pedir otra aprobación. Si falta una decisión de producto, consulta solo esa decisión y avanza en lo independiente. Reutiliza la evidencia de pruebas del mismo árbol y entorno. La revisión independiente y las autorizaciones de R12 y R13 siguen vigentes.
 
 ## Las 16 reglas
 
@@ -120,7 +124,7 @@ Lo que aún no está activo se anota en `docs/ESTADO.md`. En los CI de los perfi
 - **Fuente:** W3C WCAG 2.2 · Game Accessibility Guidelines.
 
 **R11 · Bilingüe e internacionalizable**
-- **Exige:** ningún texto visible al usuario se escribe directo en el código: va en archivos de traducción. Español es el idioma base e inglés está listo para activarse. Fechas, números y monedas se formatean según el idioma. *Estándar:* la documentación de usuario existe en español e inglés. *Ligero:* N/A.
+- **Exige:** ningún texto visible al usuario se escribe directo en el código: va en archivos de traducción. Español es el idioma base e inglés está listo para activarse. Fechas, números y monedas se formatean según el idioma. *Estándar:* documenta en los idiomas ofrecidos a usuarios. Registra los idiomas en AGENTS.md. Por defecto, español e inglés. *Ligero:* N/A.
 - **Se comprueba:** CI; detector de textos fijos en la interfaz y prueba de paridad de claves ES/EN.
 - **Por qué:** traducir después de construir obliga a revisar cada pantalla; prepararlo desde el inicio no cuesta casi nada.
 - **Fuente:** W3C Internationalization (i18n).
@@ -175,7 +179,7 @@ Romper una regla solo se permite si queda escrito en `docs/excepciones.md` con r
 ## Versiones del kernel
 
 - El kernel usa versionado semántico: **MAYOR** cuando una regla se vuelve más exigente o cambia de sentido; **MENOR** cuando se agrega una regla o un perfil; **PARCHE** para aclaraciones.
-- Los cambios se registran en [`CHANGELOG.md`](https://github.com/tarazonawin-stack/auroratk/blob/v4.0.1/CHANGELOG.md), con su porqué.
+- Los cambios se registran en [`CHANGELOG.md`](https://github.com/tarazonawin-stack/auroratk/blob/v5.0.0/CHANGELOG.md), con su porqué.
 - Cada proyecto fija su versión en `.github/kernel.txt` (con `kernel_sync.py`, ver `guias/adoptar.md`) y la declara en su `AGENTS.md`. Subir de versión es una decisión explícita, nunca automática.
 - **Congelación desde 4.0.0** (DEC-001): **PARCHE** solo para un error demostrado con una prueba que falle antes del arreglo; **MENOR** solo para perfiles nuevos, sin tocar el texto de ninguna regla; **MAYOR** solo ante un problema real de un producto, escrito como caso (qué pasó, en qué proyecto y por qué ninguna regla vigente alcanza). Sin rondas de endurecimiento.
 

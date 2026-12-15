@@ -32,7 +32,7 @@ def problems(body: str, computed: int = 1, level: str = "estandar") -> list[str]
 def run(body: str, computed: str = "2", level: str = "estandar") -> tuple[int, str]:
     out = io.StringIO()
     env = {"PR_BODY": body, "COMPUTED_RISK": computed, "KERNEL_LEVEL": level}
-    with contextlib.redirect_stdout(out), mock.patch.dict(os.environ, env):
+    with contextlib.redirect_stdout(out), mock.patch.object(os, "environ", {**os.environ, **env}):
         code = pr_check.main()
     return code, out.getvalue()
 

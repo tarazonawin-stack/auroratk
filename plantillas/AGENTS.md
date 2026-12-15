@@ -1,14 +1,15 @@
 # AGENTS.md · <NOMBRE DEL PROYECTO>
 
-> Instrucciones para agentes de IA: solo lo que no se deduce del código. Tope: 450 palabras (R13, lo mide el CI). El detalle va en `.claude/skills/`.
+> Máximo 450 palabras. Habilidades bajo demanda en `.agents/skills/` o `.claude/skills/`.
 
 ## Kernel
-- **Estándar:** AuroraTK Kernel **v4.0.1**, copia fija en `docs/kernel/` (`.github/kernel.txt`). No la edites.
+- **Estándar:** AuroraTK Kernel **v5.0.0**, copia fija en `docs/kernel/` (`.github/kernel.txt`). No la edites.
 - **Nivel:** Ligero | Estándar | Estricto  ← deja uno
 - **Perfiles:** `stack-<…>` + `tipo-<…>` · **Países (R09):** `pais-<…>`
 - **Módulos de negocio (R03):** <carpetas>
+- **Idiomas (R11):** ES/EN
 - **Límite de gasto (R13):** IA <…> · CI <…> min/mes
-- Si una petición choca con una regla, gana la regla: dilo y propone otra salida.
+- Ante conflictos aplica las excepciones vigentes y explica el bloqueo concreto.
 
 ## Proyecto · Project
 <Para quién es y qué resuelve, en 1–2 frases.> **Fuera de alcance:** <…>
@@ -19,15 +20,13 @@
 ```
 
 ## Cómo trabajas · How you work
-1. Lee primero `docs/ESTADO.md`; el mapa de carpetas está en `docs/ESTRUCTURA.md`.
-2. Una tarea por sesión. Sin spec en `docs/specs/`, propón la spec y espera el «sí» (R01).
-3. PR pequeño: ≤ 400 líneas de código y ≤ 200 de documentación (R02). Un *hook* te avisa tras cada commit.
-4. La prueba va con el código y nombra su criterio: `test_AC_01_…` (R03).
-5. Antes de decir «listo», corre la verificación completa y muestra la salida real.
-6. Explica sin tecnicismos: qué hice, por qué y cómo lo pruebo.
-7. No apruebas lo tuyo (R12): declara el riesgo; en riesgo 2 y 3 usa la skill `con-tus-palabras`.
-8. Si se rompe la rama principal, propón revertir al último CI en verde.
-9. Al terminar, o si el chat se alarga, usa la skill `cerrar-sesion`.
+Consulta `python -B scripts/aurora_context.py --request "Revisa los cambios"` o `--task TAREA`. Con delegación autorizada usa `--team`, asigna cada fase al rol indicado y exige evidencia antes de avanzar. Verifica las lecciones.
+1. Confirma rama y cambios. Para retomar lee `docs/ESTADO.md`. Consulta solo perfiles y reglas aplicables.
+2. Reutiliza la solicitud autorizada si cumple R01. Completa detalles reversibles y consulta solo decisiones pendientes.
+3. Decide detalles reversibles dentro del alcance autorizado. Ante bloqueos continúa tareas independientes.
+4. Una idea por PR (R02). Prueba cada criterio con `test_AC_01_…`. Reutiliza verificaciones vigentes del mismo árbol y entorno.
+5. Declara riesgo y solicita revisión independiente (R12). En riesgos 2 y 3 usa `con-tus-palabras`.
+6. Explica resultado, verificación y límites. Cierra con `cerrar-sesion` y actualiza `docs/ESTADO.md`. Si falla la rama principal, propón volver al último CI verde.
 
 ## Prohibido · Forbidden
 - Secretos o datos reales de personas en el repo o en el navegador (R05, R09).

@@ -3,19 +3,19 @@
 > Se actualiza al cerrar cada sesión de trabajo (R12). Es lo primero que lee una sesión nueva.
 > *Updated at the end of every work session (R12). It is the first thing a new session reads.*
 
-- **Fecha · Date:** <AAAA-MM-DD> · **Kernel:** v4.0.1 · **Nivel · Level:** <…>
+- **Fecha · Date:** <AAAA-MM-DD> · **Kernel:** v5.0.0 · **Nivel · Level:** <…>
 
 ## Hecho y verificado · Done and verified
-- <SPEC-001 · qué funciona · enlace al PR o CI · what works · link>
+- <criterio, entorno, comando, resultado y enlace · criterion, environment, command, result and link>
 
 ## En curso · In progress
-- <qué, en qué rama · what, which branch>
+- <rama, revisión base, cambios locales sin guardar en Git · branch, base revision, uncommitted changes>
 
 ## Siguiente paso exacto · Exact next step
 1. <una acción concreta · one concrete action>
 
 ## Bloqueado · Blocked
-- <qué y por qué, o "nada" · what and why, or "nothing">
+- <bloqueo, decisión pendiente y qué puede avanzar · blocker, pending decision and independent work>
 
 ## Comprobaciones aún no activas · Checks not yet active
 - <regla y cuándo se activa · rule and when it turns on>

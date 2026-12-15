@@ -1,6 +1,8 @@
 """risk.py must never LOWER a risk: one rejection test per finding of the independent review of #13."""
 
+import os
 import subprocess
+import sys
 import unittest
 from pathlib import Path
 
@@ -32,9 +34,11 @@ def repo_risk(base_files: dict[str, str], pr_edit: object) -> int:
         if callable(pr_edit):
             pr_edit(repo)
         git("add", "-A")
+        if (repo / "bin/run").exists():
+            git("update-index", "--chmod=+x", "bin/run")
         git("commit", "-qm", "pr", "--allow-empty")
-        out = subprocess.run(["python3", str(helpers.CI_DIR / "risk.py"), "main", "pr"],
-                             capture_output=True, text=True)
+        out = subprocess.run([sys.executable, str(helpers.CI_DIR / "risk.py"), "main", "pr"],
+                             capture_output=True, text=True, encoding="utf-8", env={**os.environ, "PYTHONUTF8": "1"})
     return int(out.stdout.split()[1]) if out.returncode == 0 else -out.returncode
 
 
@@ -50,7 +54,10 @@ class FileNameTests(unittest.TestCase):
 
     def test_removed_protection_is_seen_whatever_the_name(self) -> None:
         for name in ["dir con espacio/a b.py", "app/café.py", 'app/q"uote.py', "app/[x]*.py", "app/a\tb.py"]:
-            self.assertEqual(repo_risk({name: PROTECTED}, unprotect(name)), 3, repr(name))
+            with self.subTest(name=name):
+                if os.name == "nt" and os.path.isreserved(name):
+                    self.skipTest("Reserved Windows filename. Run the Linux suite.")
+                self.assertEqual(repo_risk({name: PROTECTED}, unprotect(name)), 3, repr(name))
 
     def test_renamed_file_with_spaces_keeps_its_lines(self) -> None:
         def move(repo: Path) -> None:

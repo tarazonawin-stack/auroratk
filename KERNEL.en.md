@@ -1,6 +1,6 @@
 # AuroraTK Kernel
 
-> **Version 4.0.1** · 2026-11-27 · English · [Español](https://github.com/tarazonawin-stack/auroratk/blob/v4.0.1/KERNEL.md)
+> **Version 5.0.0** · 2026-12-15 · English · [Español](https://github.com/tarazonawin-stack/auroratk/blob/v5.0.0/KERNEL.md)
 > A universal quality standard for building software with AI, in any language and any kind of project.
 > It overrides any ad-hoc instruction: if a request conflicts with a rule, the rule wins and the conflict is explained in one line.
 
@@ -16,9 +16,9 @@ Each rule has a **fixed ID**, what it **requires**, how it **is checked**, and t
 - **CI:** a machine checks it on every change. If it fails, the change does not get in.
 - **Review:** a person or an independent AI session checks it, through a checkbox in the PR template.
 
-The concrete tools for each language, and what each country's law requires, live in [`perfiles/`](https://github.com/tarazonawin-stack/auroratk/blob/v4.0.1/perfiles/). This file names no tools: it states what is required.
+The concrete tools for each language, and what each country's law requires, live in [`perfiles/`](https://github.com/tarazonawin-stack/auroratk/blob/v5.0.0/perfiles/). This file names no tools: it states what is required.
 
-Working in a chat with no repository (for example, Google AI Studio)? Use the short version: [`KERNEL-CHAT.en.md`](https://github.com/tarazonawin-stack/auroratk/blob/v4.0.1/KERNEL-CHAT.en.md).
+Working in a chat with no repository (for example, Google AI Studio)? Use the short version: [`KERNEL-CHAT.en.md`](https://github.com/tarazonawin-stack/auroratk/blob/v5.0.0/KERNEL-CHAT.en.md).
 
 ## Levels
 
@@ -40,6 +40,10 @@ A new project does not need every CI check on day one. They are switched on in t
 3. **Before production:** mutation testing (R03), tested restore (R08), tested alert (R14), validation with a real user (R15), automatic deployment with tested rollback (R16) and anything else the level still needs.
 
 Whatever is not active yet is noted in `docs/ESTADO.md`. In the profiles' CI, the stage is set with a repository variable (`KERNEL_STAGE`).
+
+## Autonomy within scope
+
+An authorized request can serve as the spec if it contains the R01 elements. Fill in reversible technical details without another approval. If a product decision is missing, ask only for that decision and continue independent work. Reuse test evidence for the same tree and environment. R12 and R13 approvals and independent review remain in effect.
 
 ## The 16 rules
 
@@ -120,7 +124,7 @@ Whatever is not active yet is noted in `docs/ESTADO.md`. In the profiles' CI, th
 - **Source:** W3C WCAG 2.2 · Game Accessibility Guidelines.
 
 **R11 · Bilingual and internationalizable**
-- **Requires:** no user-visible text is hard-coded: it lives in translation files. Spanish is the base language and English is ready to switch on. Dates, numbers and currency are formatted per locale. *Standard:* user documentation exists in Spanish and English. *Light:* N/A.
+- **Requires:** no user-visible text is hard-coded: it lives in translation files. Spanish is the base language and English is ready to switch on. Dates, numbers and currency are formatted per locale. *Standard:* document in the languages offered to users. Record them in AGENTS.md. Default to Spanish and English. *Light:* N/A.
 - **Checked by:** CI; hard-coded UI string detector and ES/EN key parity test.
 - **Why:** translating after the fact means revisiting every screen; preparing for it from day one costs almost nothing.
 - **Source:** W3C Internationalization (i18n).
@@ -175,7 +179,7 @@ Breaking a rule is only allowed if it is recorded in `docs/excepciones.md` with 
 ## Kernel versions
 
 - The kernel uses semantic versioning: **MAJOR** when a rule becomes stricter or changes meaning; **MINOR** when a rule or profile is added; **PATCH** for clarifications.
-- Changes are recorded in [`CHANGELOG.md`](https://github.com/tarazonawin-stack/auroratk/blob/v4.0.1/CHANGELOG.md), with the reason.
+- Changes are recorded in [`CHANGELOG.md`](https://github.com/tarazonawin-stack/auroratk/blob/v5.0.0/CHANGELOG.md), with the reason.
 - Each project pins its version in `.github/kernel.txt` (with `kernel_sync.py`, see `guias/adoptar.en.md`) and declares it in its `AGENTS.md`. Upgrading is an explicit decision, never automatic.
 - **Frozen since 4.0.0** (DEC-001): a **PATCH** only for a bug shown by a test that fails before the fix; a **MINOR** only for new profiles, with no rule text changed; a **MAJOR** only for a real product problem, written up as a case (what happened, in which project, and why no current rule covers it). No hardening rounds.
 
@@ -195,4 +199,4 @@ This kernel certifies nothing and does not replace a security audit, a legal rev
 
 ## References
 
-See the [Spanish version](https://github.com/tarazonawin-stack/auroratk/blob/v4.0.1/KERNEL.md#referencias); the list is identical.
+See the [Spanish version](https://github.com/tarazonawin-stack/auroratk/blob/v5.0.0/KERNEL.md#referencias); the list is identical.

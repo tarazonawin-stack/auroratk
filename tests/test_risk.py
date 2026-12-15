@@ -1,6 +1,7 @@
 """Tests for perfiles/ci/risk.py (R12): the minimum risk a PR may declare."""
 
 import subprocess
+import sys
 import unittest
 from pathlib import Path
 
@@ -153,6 +154,7 @@ class GitAdapterTests(unittest.TestCase):
             (repo / "blob.bin").write_bytes(bytes(range(256)))
             git("mv", "notes.md", "AGENTS.md")
             git("add", "-A")
+            git("update-index", "--chmod=+x", "run.py")
             git("commit", "-qm", "pr")
             changes = {c.path: c for c in risk.changes_from_git("main", "pr")}
         self.assertEqual(changes["tests/test_a.py"].status, "D")
@@ -177,7 +179,7 @@ class GitAdapterTests(unittest.TestCase):
             git("checkout", "-qb", "pr")
             Path("docs/ESTADO.md").write_text("b\n")
             git("commit", "-qam", "pr")
-            out = subprocess.run(["python3", str(helpers.CI_DIR / "risk.py"), "main", "pr"],
+            out = subprocess.run([sys.executable, str(helpers.CI_DIR / "risk.py"), "main", "pr"],
                                  capture_output=True, text=True, cwd=repo)
         self.assertEqual(out.returncode, 0)
         self.assertEqual(out.stdout.strip(), "Riesgo 1")

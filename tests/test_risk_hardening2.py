@@ -1,5 +1,6 @@
 """Second round: one rejection test per case the independent review found still at risk 2 (A3)."""
 
+import os
 import subprocess
 import unittest
 from pathlib import Path
@@ -76,11 +77,13 @@ class PatternTests(unittest.TestCase):
 
 
 class FileNameTests(unittest.TestCase):
+    @unittest.skipIf(os.name == "nt", "Windows forbids newlines in paths. Run the Linux suite.")
     def test_name_with_a_newline_keeps_its_lines(self) -> None:
         name = "app/x\n::warning::pwned.py"
         self.assertEqual(repo_risk({"a.txt": "a\n"}, lambda repo: (repo / name).parent.mkdir(exist_ok=True)
                                    or (repo / name).write_text("x = eval(y)\n")), 3)
 
+    @unittest.skipIf(os.name == "nt", "Raw POSIX filename bytes require the Linux suite.")
     def test_non_utf8_content_and_names_do_not_stop_the_check(self) -> None:
         def latin1(repo: Path) -> None:
             (repo / "app").mkdir()

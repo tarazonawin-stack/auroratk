@@ -84,6 +84,13 @@ def sync(kernel: Path, ci: str | None, ref: str | None) -> int:
         raise SystemExit(f"--ref must be a release tag of this kernel (v{kernel_version(kernel)} or "
                          f"v{kernel_version(kernel)}-rc.N), not {ref!r}")
     templates = dict(TEMPLATES)
+    templates["aurora_context.py"] = "scripts/aurora_context.py"
+    templates["aurora.toml"] = "aurora.toml"
+    templates["plantillas/LECCIONES.md"] = "docs/LECCIONES.md"
+    for role in sorted((kernel / "plantillas/roles").glob("*.md")):
+        templates[role.relative_to(kernel).as_posix()] = f"docs/roles/{role.name}"
+    for path in sorted((kernel / "plantillas/skills").glob("*/SKILL.md")):
+        templates[path.relative_to(kernel).as_posix()] = f".agents/skills/{path.parent.name}/SKILL.md"
     if ci:
         templates[f"perfiles/ci/{ci}.yml"] = ".github/workflows/ci.yml"
     for dest in {Path(d) for d in [*fixed_files(kernel).values(), *templates.values(), str(PIN_FILE)]}:
@@ -109,9 +116,9 @@ def sync(kernel: Path, ci: str | None, ref: str | None) -> int:
 
 
 def settings_problems(kernel: Path) -> list[str]:
-    path = Path(".claude/settings.json")
+    path = ".claude/settings.json"
     try:
-        mine = json.loads(path.read_text(encoding="utf-8"))
+        mine = json.loads(Path(path).read_text(encoding="utf-8"))
         template = json.loads((kernel / "plantillas/claude-settings.json").read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as error:
         return [f"{path}: missing or not valid JSON ({error.__class__.__name__})"]
@@ -139,6 +146,9 @@ def settings_problems(kernel: Path) -> list[str]:
 
 def check(kernel: Path) -> int:
     problems = []
+    selector = Path("scripts/aurora_context.py")
+    if not selector.is_file() or selector.read_bytes() != (kernel / "aurora_context.py").read_bytes():
+        print("::warning::Review scripts/aurora_context.py against aurora_context.py before using new tasks")
     pinned = read_pin().get("version")
     if pinned is None:
         problems.append(f"{PIN_FILE}: missing 'version <ref>' line")

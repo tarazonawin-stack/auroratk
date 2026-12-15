@@ -4,6 +4,7 @@ import contextlib
 import io
 import os
 import subprocess
+import sys
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -136,7 +137,7 @@ class DependabotTests(unittest.TestCase):
             merged_main()
             git("checkout", "-qb", "bump")
             git(*DEPENDABOT, "commit", "-q", "--allow-empty", "-m", "Bump x")
-            out = subprocess.run(["python3", str(helpers.CI_DIR / "pr_meta.py"), "main", "bump"],
+            out = subprocess.run([sys.executable, str(helpers.CI_DIR / "pr_meta.py"), "main", "bump"],
                                  capture_output=True, text=True, cwd=repo,
                                  env={**os.environ, "PR_AUTHOR": "dependabot[bot]"})
         self.assertEqual(out.stdout.splitlines(), ["IS_REVERT=0", "DEPENDABOT_OK=1"])
@@ -146,7 +147,7 @@ def run(env: dict[str, str]) -> tuple[int, str]:
     out = io.StringIO()
     base = {"PR_BODY": "", "COMPUTED_RISK": "3", "KERNEL_LEVEL": "estandar", "HEAD_SHA": "",
             "IS_REVERT": "", "PR_AUTHOR": "", "DEPENDABOT_OK": "", "DEPENDABOT_EXCEPTION": ""}
-    with contextlib.redirect_stdout(out), mock.patch.dict(os.environ, {**base, **env}):
+    with contextlib.redirect_stdout(out), mock.patch.object(os, "environ", {**os.environ, **base, **env}):
         code = pr_check.main()
     return code, out.getvalue()
 
