@@ -1,0 +1,5 @@
+# Configuración del selector local / Local context settings
+[context]
+budget = 8000
+lessons = 3
+profiles = []
