@@ -6,7 +6,7 @@ import json
 import unittest
 from pathlib import Path
 
-from helpers import ROOT, in_temp_dir
+from helpers import ROOT, fixture_link, in_temp_dir
 
 import kernel_sync
 
@@ -161,7 +161,7 @@ class ReviewFixesTests(unittest.TestCase):
             import os
             os.chdir("project")
             Path("docs").mkdir()
-            Path("docs/kernel").symlink_to(outside)
+            fixture_link(Path("docs/kernel"), outside)
             with self.assertRaises(SystemExit):
                 run("sync")
             self.assertTrue((outside / "keep.txt").exists())
@@ -181,7 +181,7 @@ class SecondReviewTests(unittest.TestCase):
         target = folder / "outside" / "target.txt"
         target.parent.mkdir(exist_ok=True)
         Path(link).parent.mkdir(parents=True, exist_ok=True)
-        Path(link).symlink_to(target)
+        fixture_link(Path(link), target)
         return target
 
     def test_sync_refuses_a_symlinked_pin_file(self) -> None:
@@ -224,7 +224,7 @@ class SecondReviewTests(unittest.TestCase):
             copy = folder / "elsewhere.py"
             copy.write_bytes(Path("scripts/size_hook.py").read_bytes())
             Path("scripts/size_hook.py").unlink()
-            Path("scripts/size_hook.py").symlink_to(copy)
+            fixture_link(Path("scripts/size_hook.py"), copy)
             code, out = run("check")
             self.assertEqual(code, 1)
             self.assertIn("symbolic link: scripts/size_hook.py", out)

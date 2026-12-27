@@ -4,6 +4,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import unittest
 from pathlib import Path
 
@@ -95,13 +96,19 @@ class RiskStepTests(unittest.TestCase):
             if callable(edit_pr):
                 edit_pr(repo)
             git("add", "-A")
+            if (repo / "tool").exists():
+                git("update-index", "--chmod=+x", "tool")
             git("commit", "-qm", "pr")
             head = git("rev-parse", "HEAD")
             git("checkout", "-q", "main")  # CI works on the main branch, the PR is only data
             env_file = repo / "github_env"
             env = {**os.environ, "BASE_SHA": base, "HEAD_SHA": head, "RUNNER_TEMP": str(repo),
                    "GITHUB_ENV": str(env_file)}
-            subprocess.run(["bash", "-eo", "pipefail", "-c", step_script("R12 · Riesgo calculado")],
+            script = step_script("R12 · Riesgo calculado")
+            if os.name == "nt":
+                env["TEST_PYTHON"] = Path(sys.executable).as_posix()
+                script = 'python3() { "$TEST_PYTHON" "$@"; }\n' + script
+            subprocess.run(["bash", "-eo", "pipefail", "-c", script],
                            check=True, capture_output=True, env=env)
             return env_file.read_text()
 

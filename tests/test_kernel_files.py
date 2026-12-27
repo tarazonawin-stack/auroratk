@@ -153,7 +153,12 @@ class KernelCopyStepTests(unittest.TestCase):
                 if callable(damage):
                     damage()
             env = {**os.environ, "KERNEL_REPO": str(kernel), "RUNNER_TEMP": str(temp)}
-            return subprocess.run(["bash", "-c", kernel_copy_step()], cwd=project, env=env,
+            step = kernel_copy_step()
+            if os.name == "nt":
+                import sys
+                env["TEST_PYTHON"] = Path(sys.executable).as_posix()
+                step = 'python3() { "$TEST_PYTHON" "$@"; }\n' + step
+            return subprocess.run([shutil.which("bash") or "bash", "-c", step], cwd=project, env=env,
                                   capture_output=True, text=True)
 
     def test_exact_copy_passes(self) -> None:
