@@ -9,6 +9,9 @@ Formato basado en *Keep a Changelog*; versionado semántico. · *Based on Keep a
 - R01 admite una solicitud completa como spec. R11 ajusta la documentación a los idiomas ofrecidos. R12 y R13 conservan sus aprobaciones. Véase docs/decisiones/DEC-002-autonomia.md.
   *A complete request can serve as the R01 spec. R11 documentation follows supported languages. R12 and R13 approvals remain in place.*
 
+- El nivel sube por fases: señales claras, aviso de la IA y «sí» del dueño antes de pasar. Véase docs/decisiones/DEC-003-niveles-por-fases.md.
+  *The level goes up by phases: clear signals, an AI warning and the owner's "yes" first. See DEC-003.*
+
 - Configuración local del contexto en aurora.toml, tarea de interfaz web y recuento opcional de tokens. Pruebas adaptadas a capacidades del sistema de archivos.
   *Local context settings, web UI task, optional token counts and platform-aware filesystem tests.*
 

@@ -41,6 +41,22 @@ Un proyecto nuevo no necesita todas las comprobaciones de CI el primer día. Se 
 
 Lo que aún no está activo se anota en `docs/ESTADO.md`. En los CI de los perfiles, la etapa se elige con una variable del repositorio (`KERNEL_STAGE`).
 
+### Subir de nivel por fases
+
+El nivel acompaña al proyecto. Sube cuando aparece una señal, y se decide **antes** de hacer lo que la señal anuncia:
+
+| Fase | Nivel mínimo | Señales para pasar a ella |
+|---|---|---|
+| **1 · Prototipo** | Ligero | Solo lo usa su autor, sin datos de otros. |
+| **2 · En uso** | Estándar | Lo usa otra persona, se publica o se reparte, o guarda datos de alguien más. |
+| **3 · Comercial o sensible** | Estricto | Se vende o se ofrece a clientes externos, maneja dinero o guarda datos sensibles. |
+
+1. **La IA vigila.** Compara el proyecto con las señales al retomar, al cerrar la sesión y antes de una función que guarde datos, cobre o publique.
+2. **Avisa y propone.** Dice en una línea qué señal apareció y qué falta para el nivel nuevo, en orden y en pasos pequeños.
+3. **El dueño decide.** El nivel cambia con su «sí» y se anota con fecha en `AGENTS.md` y `docs/ESTADO.md`. Sin ese «sí» no se publica ni se activa lo que pide el nivel nuevo; el resto del trabajo sigue.
+4. **Lo nuevo cumple desde ese día.** Lo anterior se pone al día por pasos y completo antes de vender o publicar en esa fase.
+5. **No se baja en silencio.** Bajar de nivel exige que la señal ya no exista, el «sí» del dueño y el motivo escrito.
+
 ## Autonomía dentro del alcance
 
 La solicitud autorizada puede servir como spec si incluye los elementos de R01. Completa los detalles técnicos reversibles sin pedir otra aprobación. Si falta una decisión de producto, consulta solo esa decisión y avanza en lo independiente. Reutiliza la evidencia de pruebas del mismo árbol y entorno. La revisión independiente y las autorizaciones de R12 y R13 siguen vigentes.

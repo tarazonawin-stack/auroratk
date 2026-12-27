@@ -41,6 +41,22 @@ A new project does not need every CI check on day one. They are switched on in t
 
 Whatever is not active yet is noted in `docs/ESTADO.md`. In the profiles' CI, the stage is set with a repository variable (`KERNEL_STAGE`).
 
+### Moving up a level by phases
+
+The level follows the project. It goes up when a signal appears, and that is decided **before** doing what the signal announces:
+
+| Phase | Minimum level | Signals to enter it |
+|---|---|---|
+| **1 · Prototype** | Light | Only its author uses it, with no one else's data. |
+| **2 · In use** | Standard | Someone else uses it, it is published or handed out, or it stores another person's data. |
+| **3 · Commercial or sensitive** | Strict | It is sold or offered to external customers, handles money or stores sensitive data. |
+
+1. **The AI watches.** It checks the project against the signals when resuming, when closing the session and before a feature that stores data, charges or publishes.
+2. **It warns and proposes.** It says in one line which signal appeared and what the new level still needs, in order and in small steps.
+3. **The owner decides.** The level changes with their "yes" and is recorded with a date in `AGENTS.md` and `docs/ESTADO.md`. Without that "yes", whatever needs the new level is not published or switched on; other work continues.
+4. **New work complies from that day.** Earlier work catches up in steps, in full before selling or publishing in that phase.
+5. **It never goes down silently.** Lowering the level requires that the signal is gone, the owner's "yes" and a written reason.
+
 ## Autonomy within scope
 
 An authorized request can serve as the spec if it contains the R01 elements. Fill in reversible technical details without another approval. If a product decision is missing, ask only for that decision and continue independent work. Reuse test evidence for the same tree and environment. R12 and R13 approvals and independent review remain in effect.
