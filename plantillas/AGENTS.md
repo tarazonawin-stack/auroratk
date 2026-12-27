@@ -4,7 +4,7 @@
 
 ## Kernel
 - **Estándar:** AuroraTK Kernel **v5.0.0**, copia fija en `docs/kernel/` (`.github/kernel.txt`). No la edites.
-- **Nivel:** Ligero | Estándar | Estricto  ← deja uno
+- **Nivel:** Ligero | Estándar | Estricto  ← deja uno · **Fase:** <1, 2 o 3> · **Sube cuando:** <señal>. Avisa y espera el «sí».
 - **Perfiles:** `stack-<…>` + `tipo-<…>` · **Países (R09):** `pais-<…>`
 - **Módulos de negocio (R03):** <carpetas>
 - **Idiomas (R11):** ES/EN

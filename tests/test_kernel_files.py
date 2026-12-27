@@ -101,6 +101,20 @@ class ReadmeRulesTests(unittest.TestCase):
             self.assertIn(title.format(n=len(rules)), read(readme), readme)
 
 
+class LevelPhaseTests(unittest.TestCase):
+    """Each phase names its minimum level, in the same order in both languages (DEC-003)."""
+
+    def test_phases_map_to_the_three_levels_in_order(self) -> None:
+        row = re.compile(r"^\| \*\*([123]) · [^|]+\*\* \| (\w+) \|", re.MULTILINE)
+        for name, levels in [("KERNEL.md", ["Ligero", "Estándar", "Estricto"]),
+                             ("KERNEL.en.md", ["Light", "Standard", "Strict"])]:
+            self.assertEqual(row.findall(read(name)), list(zip("123", levels)), name)
+
+    def test_templates_record_the_phase_and_the_next_signal(self) -> None:
+        self.assertIn("**Sube cuando:**", read("plantillas/AGENTS.md"))
+        self.assertIn("**Próxima subida · Next level-up:**", read("plantillas/ESTADO.md"))
+
+
 class WorkflowTests(unittest.TestCase):
     def test_every_action_is_pinned_to_a_full_commit_sha(self) -> None:
         uses = re.compile(r"uses:\s*([^\s#]+)")
