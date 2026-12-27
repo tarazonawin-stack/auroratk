@@ -109,9 +109,9 @@ def sync(kernel: Path, ci: str | None, ref: str | None) -> int:
 
 
 def settings_problems(kernel: Path) -> list[str]:
-    path = Path(".claude/settings.json")
+    path = ".claude/settings.json"
     try:
-        mine = json.loads(path.read_text(encoding="utf-8"))
+        mine = json.loads(Path(path).read_text(encoding="utf-8"))
         template = json.loads((kernel / "plantillas/claude-settings.json").read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as error:
         return [f"{path}: missing or not valid JSON ({error.__class__.__name__})"]

@@ -21,7 +21,7 @@ def run_hook(payload: object) -> str:
     out = io.StringIO()
     raw = payload if isinstance(payload, str) else json.dumps(payload)
     with contextlib.redirect_stdout(out), mock.patch("sys.stdin", io.StringIO(raw)), \
-            mock.patch.dict(os.environ, {"KERNEL_BASE": "base"}):
+            mock.patch.object(os, "environ", {**os.environ, "KERNEL_BASE": "base"}):
         code = size_hook.main()
     assert code == 0, "the hook must never fail the session"
     return out.getvalue()
@@ -87,7 +87,7 @@ class HookTests(unittest.TestCase):
             start_repo()
             self.assertEqual(run_hook("not json"), "")
             self.assertEqual(run_hook({"tool_input": "x"}), "")
-            with mock.patch.dict(os.environ, {"KERNEL_BASE": "no-such-branch"}):
+            with mock.patch.object(os, "environ", {**os.environ, "KERNEL_BASE": "no-such-branch"}):
                 out = io.StringIO()
                 with contextlib.redirect_stdout(out), \
                         mock.patch("sys.stdin", io.StringIO(json.dumps(commit_payload()))):
@@ -109,7 +109,7 @@ class StackedBranchTests(unittest.TestCase):
             git("update-ref", "refs/remotes/origin/main", "base")  # main would count all 410 lines
             git("config", "branch.next.kernelbase", "work")
             out = io.StringIO()
-            with contextlib.redirect_stdout(out), mock.patch.dict(os.environ, {}, clear=False), \
+            with contextlib.redirect_stdout(out), mock.patch.object(os, "environ", os.environ.copy()), \
                     mock.patch("sys.stdin", io.StringIO(json.dumps(commit_payload()))):
                 os.environ.pop("KERNEL_BASE", None)
                 size_hook.main()
